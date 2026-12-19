@@ -1,0 +1,960 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANNA ICT Private Care</title>
+
+<style>
+/* ================= GENERAL ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+/* ================= HEADER ================= */
+header {
+    background: linear-gradient(135deg, #172b4d, #087f8c);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    font-size: clamp(22px, 4vw, 34px);
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #e2e8f0;
+    font-size: 15px;
+}
+
+/* ================= NAVIGATION ================= */
+nav {
+    background: white;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav button {
+    background: transparent;
+    color: #263b5e;
+    border: none;
+    padding: 12px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav button:hover,
+nav button.active {
+    background: #087f8c;
+    color: white;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+}
+
+h2 {
+    color: #172b4d;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: #087f8c;
+    margin: 15px 0;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+ul {
+    padding-left: 25px;
+}
+
+/* ================= SECTIONS ================= */
+section {
+    display: none;
+    background: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+}
+
+section.active {
+    display: block;
+}
+
+/* ================= HOME ================= */
+.hero {
+    background: linear-gradient(135deg, #e8f3f7, #d8eeee);
+    padding: 40px 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: clamp(23px, 4vw, 32px);
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 15px auto 20px;
+}
+
+.facilities {
+    margin-top: 25px;
+}
+
+/* ================= TABLE ================= */
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    min-width: 500px;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #d5dce5;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #e7f0f7;
+    color: #172b4d;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+/* ================= FORMS ================= */
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+    color: #263b5e;
+}
+
+input, select, textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccd3dd;
+    border-radius: 7px;
+    font-size: 16px;
+    background: white;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #087f8c;
+    box-shadow: 0 0 5px rgba(8,127,140,0.2);
+}
+
+/* ================= BUTTONS ================= */
+.submit-btn,
+.reset-btn {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 5px 3px 5px 0;
+    transition: 0.3s;
+}
+
+.submit-btn {
+    background: #087f8c;
+    color: white;
+}
+
+.submit-btn:hover {
+    background: #066570;
+}
+
+.reset-btn {
+    background: #64748b;
+    color: white;
+}
+
+.reset-btn:hover {
+    background: #475569;
+}
+
+/* ================= FEE ================= */
+.fee {
+    background: #e7f5ef;
+    padding: 20px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+}
+
+/* ================= LOGIN REGISTER ================= */
+.auth-box {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.auth-tabs button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: #e8edf3;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.auth-tabs button.active {
+    background: #087f8c;
+    color: white;
+}
+
+.auth-form {
+    display: none;
+}
+
+.auth-form.active {
+    display: block;
+}
+
+.auth-message {
+    color: #087f8c;
+    font-weight: bold;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* ================= CONTACT ================= */
+.contact-info {
+    background: #f0f7fa;
+    padding: 18px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: #172b4d;
+    color: white;
+    text-align: center;
+    padding: 22px 10px;
+    margin-top: 35px;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* ================= TABLET ================= */
+@media (min-width: 601px) and (max-width: 900px) {
+
+    .container {
+        padding: 18px;
+    }
+
+    nav button {
+        padding: 11px 12px;
+        font-size: 13px;
+    }
+
+    section {
+        padding: 22px;
+    }
+
+    .hero {
+        padding: 30px 20px;
+    }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 600px) {
+
+    header {
+        padding: 22px 10px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    header p {
+        font-size: 13px;
+    }
+
+    nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+        padding: 8px;
+    }
+
+    nav button {
+        width: 100%;
+        padding: 12px 4px;
+        font-size: 13px;
+    }
+
+    .container {
+        padding: 10px;
+    }
+
+    section {
+        padding: 15px;
+        margin-top: 12px;
+        border-radius: 8px;
+    }
+
+    .hero {
+        padding: 22px 12px;
+    }
+
+    .hero h2 {
+        font-size: 23px;
+    }
+
+    .auth-box {
+        width: 100%;
+    }
+
+    .auth-tabs {
+        gap: 6px;
+    }
+
+    .submit-btn,
+    .reset-btn {
+        padding: 12px 15px;
+    }
+
+    footer {
+        font-size: 13px;
+    }
+}
+
+/* ================= SMALL MOBILE ================= */
+@media (max-width: 360px) {
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    nav button {
+        font-size: 12px;
+        padding: 10px 3px;
+    }
+
+    section {
+        padding: 12px;
+    }
+
+    .hero h2 {
+        font-size: 20px;
+    }
+
+    .auth-tabs button {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+    <h1>MANNA ICT Private Care</h1>
+    <p>Learn ICT Easily and Build Your Future</p>
+</header>
+
+<!-- ================= NAVIGATION ================= -->
+<nav>
+    <button class="active" onclick="showPage('home',this)">Home</button>
+    <button onclick="showPage('login',this)">Login / Register</button>
+    <button onclick="showPage('about',this)">About</button>
+    <button onclick="showPage('teacher',this)">Teacher</button>
+    <button onclick="showPage('student',this)">Students</button>
+    <button onclick="showPage('admission',this)">Admission</button>
+    <button onclick="showPage('payment',this)">Payment</button>
+    <button onclick="showPage('contact',this)">Contact</button>
+</nav>
+
+<div class="container">
+
+<!-- ================= HOME ================= -->
+<section id="home" class="active">
+
+    <div class="hero">
+        <h2>Welcome to MANNA ICT Private Care</h2>
+
+        <p>
+            We provide quality ICT education for students.
+            Learn Computer Basics, HTML, CSS,
+            Programming and other ICT topics.
+        </p>
+
+        <button class="submit-btn"
+        onclick="showPage('admission',
+        document.querySelectorAll('nav button')[5])">
+            Apply for Admission
+        </button>
+    </div>
+
+    <div class="facilities">
+        <h3>Our Facilities</h3>
+
+        <ul>
+            <li>Easy ICT Learning</li>
+            <li>Experienced Teacher</li>
+            <li>Practical Computer Classes</li>
+            <li>Online Admission</li>
+            <li>Student Support</li>
+        </ul>
+    </div>
+
+</section>
+
+<!-- ================= LOGIN REGISTER ================= -->
+<section id="login">
+
+    <div class="auth-box">
+
+        <h2>User Account</h2>
+
+        <p>
+            Already registered? Login to your account.
+            New student? Create an account first.
+        </p>
+
+        <div class="auth-tabs">
+
+            <button id="loginTab" class="active"
+            onclick="showAuth('loginForm',this)">
+                Login
+            </button>
+
+            <button id="registerTab"
+            onclick="showAuth('registerForm',this)">
+                Register
+            </button>
+
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="auth-form active"
+        onsubmit="loginUser(event)">
+
+            <h3>Login to Your Account</h3>
+
+            <label>Email:</label>
+            <input type="email" id="loginEmail"
+            placeholder="Enter Email" required>
+
+            <label>Password:</label>
+            <input type="password" id="loginPassword"
+            placeholder="Enter Password" required>
+
+            <button type="submit" class="submit-btn">
+                Login
+            </button>
+
+            <p id="loginMessage" class="auth-message"></p>
+
+            <p>
+                Not registered yet?
+                <a href="#"
+                onclick="showAuth('registerForm',
+                document.getElementById('registerTab'));
+                return false;">
+                    Create Account
+                </a>
+            </p>
+
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="registerForm" class="auth-form"
+        onsubmit="registerUser(event)">
+
+            <h3>Create New Account</h3>
+
+            <label>Full Name:</label>
+            <input type="text" id="regName"
+            placeholder="Enter Full Name" required>
+
+            <label>Email:</label>
+            <input type="email" id="regEmail"
+            placeholder="Enter Email" required>
+
+            <label>Password:</label>
+            <input type="password" id="regPassword"
+            minlength="8" placeholder="Create Password" required>
+
+            <label>Confirm Password:</label>
+            <input type="password" id="confirmPassword"
+            minlength="8" placeholder="Confirm Password" required>
+
+            <button type="submit" class="submit-btn">
+                Register
+            </button>
+
+            <p id="registerMessage" class="auth-message"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+
+    <h2>About Us</h2>
+
+    <p>
+        MANNA ICT Private Care is an educational platform
+        where students can learn ICT and computer skills.
+        We focus on practical learning and easy explanations.
+    </p>
+
+    <h3>Our Courses</h3>
+
+    <ul>
+        <li>Computer Basics</li>
+        <li>Microsoft Office</li>
+        <li>HTML and CSS</li>
+        <li>Programming</li>
+        <li>ICT Academic Support</li>
+    </ul>
+
+    <h3>Our Mission</h3>
+
+    <p>
+        Our mission is to provide quality education
+        and develop students' ICT skills.
+    </p>
+
+</section>
+
+<!-- ================= TEACHER ================= -->
+<section id="teacher">
+
+    <h2>Teacher Information</h2>
+
+    <div class="table-wrap">
+
+        <table>
+            <tr>
+                <th>Teacher Name</th>
+                <th>Subject</th>
+                <th>Contact Number</th>
+            </tr>
+
+            <tr>
+                <td>Your Teacher Name</td>
+                <td>ICT</td>
+                <td>01XXXXXXXXX</td>
+            </tr>
+        </table>
+
+    </div>
+
+</section>
+
+<!-- ================= STUDENTS ================= -->
+<section id="student">
+
+    <h2>Student Information</h2>
+
+    <div class="table-wrap">
+
+        <table>
+            <tr>
+                <th>Serial</th>
+                <th>Student Name</th>
+                <th>Class</th>
+                <th>Contact Number</th>
+            </tr>
+
+            <tr>
+                <td>1</td>
+                <td>Student 1</td>
+                <td>Class 9</td>
+                <td>01XXXXXXXXX</td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>Student 2</td>
+                <td>Class 10</td>
+                <td>01XXXXXXXXX</td>
+            </tr>
+
+            <tr>
+                <td>3</td>
+                <td>Student 3</td>
+                <td>Class 11</td>
+                <td>01XXXXXXXXX</td>
+            </tr>
+        </table>
+
+    </div>
+
+</section>
+
+<!-- ================= ADMISSION ================= -->
+<section id="admission">
+
+    <h2>Student Admission Form</h2>
+
+    <form onsubmit="demoSubmit(event,
+    'Admission form submitted successfully (demo only).')">
+
+        <label>Student Name:</label>
+        <input type="text"
+        placeholder="Enter Student Name" required>
+
+        <label>Father's Name:</label>
+        <input type="text"
+        placeholder="Enter Father's Name" required>
+
+        <label>Mother's Name:</label>
+        <input type="text"
+        placeholder="Enter Mother's Name" required>
+
+        <label>Date of Birth:</label>
+        <input type="date" required>
+
+        <label>Class:</label>
+        <select required>
+            <option value="">Select Class</option>
+            <option>Class 9</option>
+            <option>Class 10</option>
+            <option>Class 11</option>
+            <option>Class 12</option>
+        </select>
+
+        <label>Contact Number:</label>
+        <input type="tel"
+        placeholder="01XXXXXXXXX" required>
+
+        <label>Address:</label>
+        <textarea rows="4"
+        placeholder="Enter Address" required></textarea>
+
+        <button type="submit" class="submit-btn">
+            Submit Admission
+        </button>
+
+        <button type="reset" class="reset-btn">
+            Reset
+        </button>
+
+    </form>
+
+</section>
+
+<!-- ================= PAYMENT ================= -->
+<section id="payment">
+
+    <h2>Admission Fee & Payment</h2>
+
+    <div class="fee">
+        <h3>Admission Fee: 500 Tk</h3>
+
+        <p>
+            Please confirm the official fee and payment
+            number with the teacher.
+        </p>
+    </div>
+
+    <form onsubmit="demoSubmit(event,
+    'Payment information submitted for review (demo only).')">
+
+        <label>Student Name:</label>
+        <input type="text"
+        placeholder="Enter Student Name" required>
+
+        <label>Payment Method:</label>
+
+        <select required>
+            <option value="">Select Payment Method</option>
+            <option>bKash</option>
+            <option>Nagad</option>
+            <option>Rocket</option>
+        </select>
+
+        <label>Payment Number:</label>
+        <input type="text"
+        placeholder="Verified Payment Number" required>
+
+        <label>Transaction ID:</label>
+        <input type="text"
+        placeholder="Enter Transaction ID" required>
+
+        <label>Payment Amount:</label>
+        <input type="number" value="500" readonly>
+
+        <button type="submit" class="submit-btn">
+            Submit Payment Details
+        </button>
+
+    </form>
+
+    <p>
+        Note: This is not a real payment gateway.
+        Never enter your PIN or OTP.
+    </p>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+
+    <h2>Contact Information</h2>
+
+    <div class="contact-info">
+        <p><b>Address:</b> Rangpur, Bangladesh</p>
+        <p><b>Phone:</b> 01XXXXXXXXX</p>
+        <p><b>Email:</b> ictprivate@example.com</p>
+    </div>
+
+    <h2>Send Us a Message</h2>
+
+    <form onsubmit="demoSubmit(event,
+    'Your message was submitted (demo only).')">
+
+        <label>Your Name:</label>
+        <input type="text"
+        placeholder="Enter Name" required>
+
+        <label>Email:</label>
+        <input type="email"
+        placeholder="Enter Email" required>
+
+        <label>Message:</label>
+        <textarea rows="4"
+        placeholder="Write Your Message" required></textarea>
+
+        <button type="submit" class="submit-btn">
+            Send Message
+        </button>
+
+    </form>
+
+</section>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <p>© 2026 MANNA ICT Private Care | All Rights Reserved</p>
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+
+// NAVIGATION SYSTEM
+
+function showPage(pageId, button) {
+
+    document.querySelectorAll("section").forEach(function(section) {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// LOGIN AND REGISTER TABS
+
+function showAuth(formId, button) {
+
+    document.querySelectorAll(".auth-form").forEach(function(form) {
+        form.classList.remove("active");
+    });
+
+    document.getElementById(formId).classList.add("active");
+
+    document.querySelectorAll(".auth-tabs button").forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    }
+}
+
+
+// DEMO ACCOUNT STORAGE
+
+let registeredUsers = [];
+
+
+// REGISTER FUNCTION
+
+function registerUser(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("regName").value.trim();
+    let email = document.getElementById("regEmail").value.trim().toLowerCase();
+    let password = document.getElementById("regPassword").value;
+    let confirm = document.getElementById("confirmPassword").value;
+
+    let message = document.getElementById("registerMessage");
+
+    if (password !== confirm) {
+        message.textContent = "Passwords do not match!";
+        return;
+    }
+
+    let exists = registeredUsers.find(function(user) {
+        return user.email === email;
+    });
+
+    if (exists) {
+        message.textContent =
+        "This email is already registered. Please Login.";
+        return;
+    }
+
+    registeredUsers.push({
+        name: name,
+        email: email,
+        password: password
+    });
+
+    message.textContent =
+    "Registration successful! Please Login.";
+
+    document.getElementById("registerForm").reset();
+
+    showAuth("loginForm", document.getElementById("loginTab"));
+
+    document.getElementById("loginEmail").value = email;
+}
+
+
+// LOGIN FUNCTION
+
+function loginUser(event) {
+
+    event.preventDefault();
+
+    let email = document.getElementById("loginEmail")
+    .value.trim().toLowerCase();
+
+    let password = document.getElementById("loginPassword").value;
+
+    let user = registeredUsers.find(function(item) {
+        return item.email === email &&
+        item.password === password;
+    });
+
+    let message = document.getElementById("loginMessage");
+
+    if (user) {
+
+        message.textContent =
+        "Welcome " + user.name + "! Login successful.";
+
+    } else {
+
+        message.textContent =
+        "Account not found or incorrect password. Please Register first.";
+
+        showAuth("registerForm",
+        document.getElementById("registerTab"));
+
+        document.getElementById("regEmail").value = email;
+    }
+}
+
+
+// DEMO FORM SUBMISSION
+
+function demoSubmit(event, message) {
+
+    event.preventDefault();
+
+    alert(message);
+}
+
+</script>
+
+</body>
+</html>
